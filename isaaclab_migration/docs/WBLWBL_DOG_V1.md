@@ -27,7 +27,7 @@
 2. 这次以 A1 的一位小数站姿为候选，把角度带入 **WBLWBL 的 URDF** 正向计算。脚底高度取碰撞球球心的世界 Z 减球半径。在根高度 `0.40 m` 时，四个脚底约在地面以上 `1–11 mm`；关节角均在限位内，因此保留了这组一位小数角度。
 3. 再用 Mybot V3 的 PD 参数在 GPU PhysX 中施加重力。两个任务各跑了 4 个环境、500 个控制步（10 秒），零动作、零重置；只有四脚触地。机身最低 `0.3424 m`，最终平均 `0.3575 m`，机身 +Z 与世界 +Z 的最小点积为 `0.9983`。两套任务的测试结果相同，因为奖励目标不会在零动作测试里改写 PD 目标。
 
-训练侧动作顺序为 RR → RL → FR → FL，通过关节名称映射到 Isaac Lab。导入时解析本地 [URDF](../../legged_gym/resources/robots/wblwbl_dog_v1/urdf/wblwbl_dog.urdf) 的 `package://` 网格路径，保留四个足端碰撞体。导入副本和 USD 位于迁移目录下的 `.cache/wblwbl_dog`；修改 STL 后可清除对应的 USD 转换缓存再启动。
+训练侧动作顺序为 RR → RL → FR → FL，通过关节名称映射到 Isaac Lab。导入时解析本地 [URDF](../../legged_gym/resources/robots/gogowblwbl/urdf/gogowblwbl.urdf) 的 `package://` 网格路径，保留四个足端碰撞体。导入副本和 USD 位于迁移目录下的 `.cache/gogowblwbl`；修改 STL 后可清除对应的 USD 转换缓存再启动。
 
 ## 复测和训练
 
@@ -110,18 +110,18 @@ python isaaclab_migration/scripts/play.py \
 下面用各自训练目录里的第 4700 次检查点，在 Stage 4 下回放。两次都给 `0.2 m/s` 的前向指令，这是这两个 run 保存的训练配置中前向速度范围的上限。`--steps 3000` 对应 60 秒仿真时间。`--state_all_envs` 将每个环境写入 CSV，`--camera_env 0` 只控制视角。
 
 ```bash
-measure_dir=isaaclab_migration/OUTPUT/wblwbl_height_4700
+measure_dir=isaaclab_migration/OUTPUT/wblwbl_height_4900
 
 python isaaclab_migration/scripts/play.py \
-  --task wblwbl_dog_v1 --stage 4 \
-  --checkpoint isaaclab_migration/logs/wblwbl_dog_v1/stage4_20261113_011548/model_latest_4700.pt \
-  --num_envs 10 --steps 3000 --command 0.2 0 0 --follow_camera --camera_env 0 \
+  --task wblwbl_dog_v1_crouch --stage 4 \
+  --checkpoint isaaclab_migration/logs/wblwbl_dog_v1_crouch/stage4_20261113_223046/model_latest_4900.pt \
+  --num_envs 10 --steps 3000 --command 0.6 0 0  --camera_env 0 \
   --state_csv "$measure_dir/normal.csv" --state_all_envs
 
 python isaaclab_migration/scripts/play.py \
   --task wblwbl_dog_v1_crouch --stage 4 \
-  --checkpoint isaaclab_migration/logs/wblwbl_dog_v1_crouch/stage4_20261113_011157/model_latest_4700.pt \
-  --num_envs 1 --steps 3000 --command 0.2 0 0 --follow_camera --camera_env 0 \
+  --checkpoint isaaclab_migration/logs/wblwbl_dog_v1_crouch/stage4_20261113_223216/model_latest_4900.pt \
+  --num_envs 1 --steps 3000 --command 0.6 0 0  --camera_env 0 \
   --state_csv "$measure_dir/crouch.cs
 ```
 

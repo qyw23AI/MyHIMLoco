@@ -76,7 +76,7 @@ class WblwblDogV1Cfg(LeggedRobotCfg):
         num_cols = 20
 
     class asset(LeggedRobotCfg.asset):
-        file = "{LEGGED_GYM_ROOT_DIR}/resources/robots/wblwbl_dog_v1/urdf/wblwbl_dog.urdf"
+        file = "{LEGGED_GYM_ROOT_DIR}/resources/robots/gogowblwbl/urdf/gogowblwbl.urdf"
         name = "wblwbl_dog_v1"
         foot_name = "_foot"
         penalize_contacts_on = ["_thigh", "_calf", "base_link"]

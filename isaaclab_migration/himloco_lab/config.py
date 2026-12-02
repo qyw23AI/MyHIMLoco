@@ -19,6 +19,8 @@ TASKS = {
     'mybot_v3_bridge_b': ('mybot_v3.mybot_v3_bridge_b_config', 'MybotV3BridgeBCfg'),
     'wblwbl_dog_v1': ('wblwbl_dog_v1.wblwbl_dog_v1_config', 'WblwblDogV1Cfg'),
     'wblwbl_dog_v1_crouch': ('wblwbl_dog_v1.wblwbl_dog_v1_crouch_config', 'WblwblDogV1CrouchCfg'),
+    'gogowblwbl': ('gogowblwbl_config', 'GogowblwblCfg'),
+    'gogowblwbl_crouch': ('gogowblwbl_config', 'GogowblwblCrouchCfg'),
 }
 
 def class_to_dict(obj):
